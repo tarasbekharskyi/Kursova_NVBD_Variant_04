@@ -1,0 +1,31 @@
+digraph G { rankdir=TB; splines=true; nodesep=0.35; ranksep=1.1; dpi=200; graph [fontname="Liberation Sans Narrow", pad=0.2, labelloc=b, fontsize=12, labeljust=l, label="Три таблиці фактів (кольорові) спільно використовують виміри.\lDimDate використовується в кількох ролях (role-playing dimension):\lдата екскурсії; дата рахунку та строк оплати;\lдата платежу та дата рахунку.\l"];
+node [fontname="Liberation Sans Narrow"]; edge [fontname="Liberation Sans Narrow", fontsize=10, penwidth=1.6, dir=both, arrowsize=0.8, arrowtail=teetee, arrowhead=crow];
+DimRoute [label=<<B>DimRoute</B>>, shape=box, style="filled", fillcolor="#1565c0", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimDate [label=<<B>DimDate</B>>, shape=box, style="filled", fillcolor="#1565c0", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimCustomer [label=<<B>DimCustomer</B><BR/><FONT POINT-SIZE="10">SCD Type 2</FONT>>, shape=box, style="filled", fillcolor="#1565c0", fontcolor="white", margin="0.2,0.12", fontsize=14];
+FactExcursions [label=<<B>FactExcursions</B>>, shape=box, style="filled", fillcolor="#e65100", fontcolor="white", margin="0.2,0.12", fontsize=14];
+FactInvoices [label=<<B>FactInvoices</B>>, shape=box, style="filled", fillcolor="#2e7d32", fontcolor="white", margin="0.2,0.12", fontsize=14];
+FactPayments [label=<<B>FactPayments</B>>, shape=box, style="filled", fillcolor="#6a1b9a", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimBus [label=<<B>DimBus</B>>, shape=box, style="filled", fillcolor="#1565c0", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimDriver [label=<<B>DimDriver</B>>, shape=box, style="filled", fillcolor="#1565c0", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimExcursionStatus [label=<<B>DimExcursion<BR/>Status</B>>, shape=box, style="filled", fillcolor="#78909c", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimInvoiceStatus [label=<<B>DimInvoice<BR/>Status</B>>, shape=box, style="filled", fillcolor="#78909c", fontcolor="white", margin="0.2,0.12", fontsize=14];
+DimPaymentMethod [label=<<B>DimPayment<BR/>Method</B>>, shape=box, style="filled", fillcolor="#78909c", fontcolor="white", margin="0.2,0.12", fontsize=14];
+{rank=same; DimRoute -> DimDate -> DimCustomer [style=invis];}
+{rank=same; FactExcursions -> FactInvoices -> FactPayments [style=invis];}
+{rank=same; DimBus -> DimDriver -> DimExcursionStatus -> DimInvoiceStatus -> DimPaymentMethod [style=invis];}
+DimRoute -> FactExcursions [color="#e65100"];
+DimCustomer -> FactExcursions [color="#e65100"];
+DimRoute -> FactInvoices [color="#2e7d32"];
+DimCustomer -> FactInvoices [color="#2e7d32"];
+DimRoute -> FactPayments [color="#6a1b9a"];
+DimCustomer -> FactPayments [color="#6a1b9a"];
+DimDate -> FactExcursions [color="#e65100"];
+DimDate -> FactInvoices [color="#2e7d32"];
+DimDate -> FactPayments [color="#6a1b9a"];
+FactExcursions -> DimBus [color="#e65100", arrowtail=crow, arrowhead=teetee];
+FactExcursions -> DimDriver [color="#e65100", arrowtail=crow, arrowhead=teetee];
+FactExcursions -> DimExcursionStatus [color="#e65100", arrowtail=crow, arrowhead=teetee];
+FactInvoices -> DimInvoiceStatus [color="#2e7d32", arrowtail=crow, arrowhead=teetee];
+FactPayments -> DimPaymentMethod [color="#6a1b9a", arrowtail=crow, arrowhead=teetee];
+}
