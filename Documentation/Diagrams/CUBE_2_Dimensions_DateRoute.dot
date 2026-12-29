@@ -1,0 +1,42 @@
+digraph G { rankdir=LR; splines=polyline; nodesep=0.12; ranksep=0.38; dpi=200; newrank=true; graph [fontname="DejaVu Sans", pad=0.25, labelloc=b, labeljust=l,
+label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Жовтий: ключовий атрибут; стрілка: зв'язок атрибутів (Attribute Relationship): товста: Rigid, тонка: Flexible.<BR ALIGN="LEFT"/>Жовта нотатка: користувацькі ієрархії виміру.<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+node [shape=box, style="rounded,filled", fillcolor="#e3f2fd", color="#1565c0", fontname="DejaVu Sans", fontsize=10, margin="0.08,0.04"]; edge [fontname="DejaVu Sans", color="#455a64", arrowsize=0.8];
+subgraph cluster_x_Date { label=<<B>Вимір Date</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  x_Date_0 [label="Date", fillcolor="#fff3b0", color="#f9a825"];
+  x_Date_1 [label="Year"];
+  x_Date_2 [label="Day of Week"];
+  x_Date_3 [label="Week"];
+  x_Date_4 [label="Day Type"];
+  x_Date_5 [label="Season"];
+  x_Date_6 [label="Quarter"];
+  x_Date_7 [label="Month"];
+  x_Date_0 -> x_Date_2 [penwidth=1];
+  x_Date_0 -> x_Date_3 [penwidth=1];
+  x_Date_0 -> x_Date_4 [penwidth=1];
+  x_Date_0 -> x_Date_5 [penwidth=1];
+  x_Date_0 -> x_Date_7 [penwidth=2.6];
+  x_Date_6 -> x_Date_1 [penwidth=2.6];
+  x_Date_7 -> x_Date_6 [penwidth=2.6];
+  x_Date_h [shape=note, style=filled, fillcolor="#fffde7", color="#f9a825", fontsize=10, label=<<B>Calendar</B>: Year ▸ Quarter ▸ Month ▸ Day<BR ALIGN="LEFT"/>>];
+  x_Date_0 -> x_Date_h [style=invis];
+}
+subgraph cluster_x_Route { label=<<B>Вимір Route</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  x_Route_0 [label="Route", fillcolor="#fff3b0", color="#f9a825"];
+  x_Route_1 [label="Category"];
+  x_Route_2 [label="Departure City"];
+  x_Route_3 [label="Destination City"];
+  x_Route_4 [label="Destination Region"];
+  x_Route_5 [label="Distance Band"];
+  x_Route_6 [label="Duration Band"];
+  x_Route_7 [label="Price Tier"];
+  x_Route_0 -> x_Route_2 [penwidth=1];
+  x_Route_0 -> x_Route_3 [penwidth=1];
+  x_Route_0 -> x_Route_5 [penwidth=1];
+  x_Route_0 -> x_Route_6 [penwidth=1];
+  x_Route_0 -> x_Route_7 [penwidth=1];
+  x_Route_0 -> x_Route_1 [penwidth=1];
+  x_Route_3 -> x_Route_4 [penwidth=1];
+  x_Route_h [shape=note, style=filled, fillcolor="#fffde7", color="#f9a825", fontsize=10, label=<<B>By Category</B>: Category ▸ Route<BR ALIGN="LEFT"/><B>By Destination</B>: Destination Region ▸ Destination City ▸ Route<BR ALIGN="LEFT"/>>];
+  x_Route_0 -> x_Route_h [style=invis];
+}
+}

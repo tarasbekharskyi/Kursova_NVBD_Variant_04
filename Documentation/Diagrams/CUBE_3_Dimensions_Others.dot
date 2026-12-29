@@ -1,0 +1,60 @@
+digraph G { rankdir=LR; splines=polyline; nodesep=0.12; ranksep=0.38; dpi=200; newrank=true; graph [fontname="DejaVu Sans", pad=0.25, labelloc=b, labeljust=l,
+label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Жовтий: ключовий атрибут; стрілка: зв'язок атрибутів (Attribute Relationship): товста: Rigid, тонка: Flexible.<BR ALIGN="LEFT"/>Жовта нотатка: користувацькі ієрархії виміру.<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+node [shape=box, style="rounded,filled", fillcolor="#e3f2fd", color="#1565c0", fontname="DejaVu Sans", fontsize=10, margin="0.08,0.04"]; edge [fontname="DejaVu Sans", color="#455a64", arrowsize=0.8];
+subgraph cluster_x_Customer { label=<<B>Вимір Customer</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  x_Customer_0 [label="Customer", fillcolor="#fff3b0", color="#f9a825"];
+  x_Customer_1 [label="Customer ID"];
+  x_Customer_2 [label="Customer Type"];
+  x_Customer_3 [label="City"];
+  x_Customer_4 [label="Region"];
+  x_Customer_5 [label="Registration Year"];
+  x_Customer_6 [label="Is Current"];
+  x_Customer_0 -> x_Customer_1 [penwidth=1];
+  x_Customer_0 -> x_Customer_2 [penwidth=1];
+  x_Customer_0 -> x_Customer_3 [penwidth=1];
+  x_Customer_0 -> x_Customer_5 [penwidth=1];
+  x_Customer_0 -> x_Customer_6 [penwidth=1];
+  x_Customer_3 -> x_Customer_4 [penwidth=1];
+  x_Customer_h [shape=note, style=filled, fillcolor="#fffde7", color="#f9a825", fontsize=10, label=<<B>By Location</B>: Region ▸ City ▸ Customer<BR ALIGN="LEFT"/>>];
+  x_Customer_0 -> x_Customer_h [style=invis];
+}
+subgraph cluster_x_Bus { label=<<B>Вимір Bus</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  x_Bus_0 [label="Bus", fillcolor="#fff3b0", color="#f9a825"];
+  x_Bus_1 [label="Manufacturer"];
+  x_Bus_2 [label="Model"];
+  x_Bus_3 [label="Seats"];
+  x_Bus_4 [label="Capacity Class"];
+  x_Bus_5 [label="Manufacture Year"];
+  x_Bus_6 [label="Status"];
+  x_Bus_0 -> x_Bus_2 [penwidth=1];
+  x_Bus_0 -> x_Bus_5 [penwidth=1];
+  x_Bus_0 -> x_Bus_6 [penwidth=1];
+  x_Bus_2 -> x_Bus_1 [penwidth=1];
+  x_Bus_2 -> x_Bus_3 [penwidth=1];
+  x_Bus_2 -> x_Bus_4 [penwidth=1];
+  x_Bus_h [shape=note, style=filled, fillcolor="#fffde7", color="#f9a825", fontsize=10, label=<<B>By Model</B>: Manufacturer ▸ Model ▸ Bus<BR ALIGN="LEFT"/>>];
+  x_Bus_0 -> x_Bus_h [style=invis];
+}
+subgraph cluster_x_Driver { label=<<B>Вимір Driver</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  x_Driver_0 [label="Driver", fillcolor="#fff3b0", color="#f9a825"];
+  x_Driver_1 [label="Driver ID"];
+  x_Driver_2 [label="License Category"];
+  x_Driver_3 [label="Hire Year"];
+  x_Driver_4 [label="Experience Band"];
+  x_Driver_5 [label="Is Active"];
+  x_Driver_0 -> x_Driver_1 [penwidth=1];
+  x_Driver_0 -> x_Driver_2 [penwidth=1];
+  x_Driver_0 -> x_Driver_3 [penwidth=1];
+  x_Driver_0 -> x_Driver_4 [penwidth=1];
+  x_Driver_0 -> x_Driver_5 [penwidth=1];
+  x_Driver_h [shape=note, style=filled, fillcolor="#fffde7", color="#f9a825", fontsize=10, label=<<B>By Experience</B>: Experience Band ▸ Driver<BR ALIGN="LEFT"/>>];
+  x_Driver_0 -> x_Driver_h [style=invis];
+}
+subgraph cluster_small { label=<<B>Прості виміри</B>>; labelloc=t; labeljust=l; style="rounded"; color="#1565c0"; fontsize=13; margin=10;
+  y_Excursion_Status_k [label="Excursion Status\n(ключ + назва)", fillcolor="#fff3b0", color="#f9a825"];
+  y_Invoice_Status_k [label="Invoice Status\n(ключ + назва)", fillcolor="#fff3b0", color="#f9a825"];
+  y_Payment_Method_k [label="Payment Method\n(ключ + назва)", fillcolor="#fff3b0", color="#f9a825"];
+  y_Payment_Method_c [label="Cashless"];  y_Payment_Method_k -> y_Payment_Method_c;
+  y_Excursion_Status_k -> y_Invoice_Status_k -> y_Payment_Method_k [style=invis];
+}
+}
