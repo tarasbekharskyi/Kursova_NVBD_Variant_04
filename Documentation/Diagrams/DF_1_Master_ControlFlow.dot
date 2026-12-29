@@ -1,0 +1,37 @@
+digraph G { rankdir=TB; splines=polyline; nodesep=0.35; ranksep=0.28; dpi=200; compound=true; newrank=true; graph [fontname="DejaVu Sans", pad=0.2, labelloc=b, labeljust=l, fontsize=9, label=<<TABLE BORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Блакитний: Data Flow / Execute Package; сірий: Execute SQL Task; жовтий: Script Task;<BR ALIGN="LEFT"/>усі стрілки: обмеження передування «Success»<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, color="#455A64", arrowsize=0.8, penwidth=1.3];
+start [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Audit Start</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">EXEC etl.usp_AuditStart</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">→ змінна User::AuditID</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+ept1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>EPT Dimensions</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute Package Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">запускає 01_Load_Dimensions.dtsx</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">(контейнер SEQ Load Dimensions)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+ept2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>EPT Facts</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute Package Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">запускає 02_Load_Facts.dtsx</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">(контейнер SEQ Load Facts)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+ql1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Load CheckList</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">SELECT з etl.DqCheckList</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">→ User::CheckList</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+cnt [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Count Rows</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">для кожного рядка CheckList:</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">INSERT INTO etl.DqRowCounts</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">(рядки джерела та DW)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+ql3 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Clear DQ Issues</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">DELETE з etl.ErrorRows</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">(Missing email, Bus not active)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+ql4 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Collect DQ Issues</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">Customers без e-mail та</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">неактивні автобуси → etl.ErrorRows</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+subgraph cluster_seqq { label=<<B>SEQ Quality Checks</B>>; labeljust=r; labelloc=t; fontsize=10; style="dashed,rounded,filled"; color="#78909C"; fillcolor="#FAFAFA"; margin=12;
+ql1;
+padq [shape=box, style=invis, label="", width=3.0, height=0.05];
+subgraph cluster_fel { label=<<B>FEL Check Tables (ADO)</B>>; labeljust=r; labelloc=t; fontsize=10; style="solid,rounded,filled"; color="#455A64"; fillcolor="#F5F5F5"; margin=12;
+cnt;
+padf [shape=box, style=invis, label="", width=3.0, height=0.05];
+}
+ql3;
+ql4;
+}
+{rank=same; ql1; padq;}
+ql1 -> padq [style=invis];
+{rank=same; cnt; padf;}
+cnt -> padf [style=invis];
+scr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SCR Build Summary</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Script Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">C#: формує рядок підсумку</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">→ User::RunSummary</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#FFFDE7", color="#827717", penwidth=1.4, margin="0.14,0.07"];
+end [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Audit End</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">EXEC etl.usp_AuditEnd</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">(Success, кількість рядків фактів)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+onerr [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Log Error</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">Обробник події OnError:</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">usp_AuditEnd (Failed, текст помилки)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+start -> ept1 [];
+ept1 -> ept2 [];
+ept2 -> ql1 [];
+ql1 -> cnt [];
+cnt -> ql3 [];
+ql3 -> ql4 [];
+ql4 -> scr [];
+scr -> end [];
+end -> onerr [style=invis];
+onerr [color="#C62828", penwidth=1.6, style="rounded,filled,dashed"];
+{rank=same; end; onerr;}
+}

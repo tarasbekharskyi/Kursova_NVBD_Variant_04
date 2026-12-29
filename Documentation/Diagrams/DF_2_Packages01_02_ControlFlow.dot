@@ -1,0 +1,50 @@
+digraph G { rankdir=TB; splines=polyline; nodesep=0.5; ranksep=0.32; dpi=200; compound=true; newrank=true; graph [fontname="DejaVu Sans", pad=0.2, labelloc=b, labeljust=l, fontsize=9, label=<<TABLE BORDER="0" CELLPADDING="1"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">Блакитний: Data Flow / Execute Package; сірий: Execute SQL Task; жовтий: Script Task;<BR ALIGN="LEFT"/>усі стрілки: обмеження передування «Success»<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>]; node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, color="#455A64", arrowsize=0.8, penwidth=1.3];
+dR [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load DimRoute</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">SCD 1; валідація маршрутів</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+dB [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load DimBus</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">SCD 1</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+dD [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load DimDriver</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">SCD 1</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+dT [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Truncate Staging</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">TRUNCATE etl.StgCustomerChanged</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+dC [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load DimCustomer</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">нові версії та зміни SCD 2 → staging</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+dS [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Apply SCD2 Customer</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">транзакція: закрити стару версію,</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">додати нову, очистити staging</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+subgraph cluster_p01 { label=<<B>Пакет 01_Load_Dimensions</B>>; labeljust=l; labelloc=t; fontsize=10; style="dashed,rounded,filled"; color="#78909C"; fillcolor="#FAFAFA"; margin=12;
+dR;
+dB;
+dD;
+dT;
+dC;
+dS;
+}
+dR -> dB [];
+dB -> dD [];
+dD -> dT [];
+dT -> dC [];
+dC -> dS [];
+fG1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Get Watermark Excursions</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">LastLoadedID → User::LastExcursionID</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+fE [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load FactExcursions</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">інкрементальне завантаження</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+fS1 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Set Watermark Excursions</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">etl.usp_SetWatermark (MAX ExcursionID)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+fG2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Get Watermark Payments</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">LastLoadedID → User::LastPaymentID</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+fP [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load FactPayments</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">інкрементальне завантаження</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+fS2 [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Set Watermark Payments</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">etl.usp_SetWatermark (MAX PaymentID)</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+fT [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>SQL Truncate Invoice Staging</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Execute SQL Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">TRUNCATE etl.StgInvoicePaid,</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">TRUNCATE dbo.FactInvoices</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#ECEFF1", color="#455A64", penwidth=1.4, margin="0.14,0.07"];
+fA [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Aggregate InvoicePaid</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">сума платежів за рахунками</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+fI [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="CENTER"><B>DFT Load FactInvoices</B></TD></TR><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="8" COLOR="#546E7A">Data Flow Task</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8.5">повне перезавантаження</FONT></TD></TR></TABLE>>, shape=box, style="rounded,filled", fillcolor="#E1F5FE", color="#0277BD", penwidth=2.2, margin="0.14,0.07"];
+subgraph cluster_p02 { label=<<B>Пакет 02_Load_Facts</B>>; labeljust=l; labelloc=t; fontsize=10; style="dashed,rounded,filled"; color="#78909C"; fillcolor="#FAFAFA"; margin=12;
+fG1;
+fE;
+fS1;
+fG2;
+fP;
+fS2;
+fT;
+fA;
+fI;
+}
+fG1 -> fE [];
+fE -> fS1 [];
+fS1 -> fG2 [];
+fG2 -> fP [];
+fP -> fS2 [];
+fS2 -> fT [];
+fT -> fA [];
+fA -> fI [];
+{rank=same; dR; fG1;}
+}

@@ -1,0 +1,2479 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/22/2026 9:14:25 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-NJFJP6I"
+  DTS:CreatorName="DESKTOP-NJFJP6I\user"
+  DTS:DTSID="{169E035F-1B51-4EDD-9B26-D1DF7A641F8C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1058"
+  DTS:ObjectName="00_Master_ETL"
+  DTS:PackageType="5"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{CB20F18A-859F-4799-A8A9-27EF389D4F5E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7E86BCE9-AA1B-47BC-A840-F744B88B6210}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{781575AD-3178-4A91-B57B-046E27FBCA65}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheckList">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FDE23F78-9417-4458-9D75-ECB13D5984E0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="RunSummary">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{04379FED-0A72-44F8-A36E-0E6F1F37DD22}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceTable">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{13557FE3-90D1-4426-A3F1-E30E986EA68F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SCR Build Summary"
+      DTS:CreationName="Microsoft.ScriptTask"
+      DTS:Description="Script Task"
+      DTS:DTSID="{6192523A-5EA1-4CBD-96CC-036C94FD67B5}"
+      DTS:ExecutableType="Microsoft.ScriptTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SCR Build Summary"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ScriptProject
+          Name="ST_ca70cb3b27404cd6b4015b23a85e8f0b"
+          VSTAMajorVersion="17"
+          VSTAMinorVersion="0"
+          Language="CSharp"
+          ReadOnlyVariables="User::AuditID,System::StartTime"
+          ReadWriteVariables="User::RunSummary">
+          <ProjectItem
+            Name="Properties\Settings.settings"
+            Encoding="UTF8"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Resources.resx"
+            Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></ProjectItem>
+          <ProjectItem
+            Name="ScriptMain.cs"
+            Encoding="UTF8"><![CDATA[#region Help:  Introduction to the script task
+/* The Script Task allows you to perform virtually any operation that can be accomplished in
+ * a .Net application within the context of an Integration Services control flow. 
+ * 
+ * Expand the other regions which have "Help" prefixes for examples of specific ways to use
+ * Integration Services features within this script task. */
+#endregion
+
+
+#region Namespaces
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Runtime;
+using System.Windows.Forms;
+#endregion
+
+namespace ST_ca70cb3b27404cd6b4015b23a85e8f0b
+{
+    /// <summary>
+    /// ScriptMain is the entry point class of the script.  Do not change the name, attributes,
+    /// or parent of this class.
+    /// </summary>
+	[Microsoft.SqlServer.Dts.Tasks.ScriptTask.SSISScriptTaskEntryPointAttribute]
+	public partial class ScriptMain : Microsoft.SqlServer.Dts.Tasks.ScriptTask.VSTARTScriptObjectModelBase
+	{
+        #region Help:  Using Integration Services variables and parameters in a script
+        /* To use a variable in this script, first ensure that the variable has been added to 
+         * either the list contained in the ReadOnlyVariables property or the list contained in 
+         * the ReadWriteVariables property of this script task, according to whether or not your
+         * code needs to write to the variable.  To add the variable, save this script, close this instance of
+         * Visual Studio, and update the ReadOnlyVariables and 
+         * ReadWriteVariables properties in the Script Transformation Editor window.
+         * To use a parameter in this script, follow the same steps. Parameters are always read-only.
+         * 
+         * Example of reading from a variable:
+         *  DateTime startTime = (DateTime) Dts.Variables["System::StartTime"].Value;
+         * 
+         * Example of writing to a variable:
+         *  Dts.Variables["User::myStringVariable"].Value = "new value";
+         * 
+         * Example of reading from a package parameter:
+         *  int batchId = (int) Dts.Variables["$Package::batchId"].Value;
+         *  
+         * Example of reading from a project parameter:
+         *  int batchId = (int) Dts.Variables["$Project::batchId"].Value;
+         * 
+         * Example of reading from a sensitive project parameter:
+         *  int batchId = (int) Dts.Variables["$Project::batchId"].GetSensitiveValue();
+         * */
+
+        #endregion
+
+        #region Help:  Firing Integration Services events from a script
+        /* This script task can fire events for logging purposes.
+         * 
+         * Example of firing an error event:
+         *  Dts.Events.FireError(18, "Process Values", "Bad value", "", 0);
+         * 
+         * Example of firing an information event:
+         *  Dts.Events.FireInformation(3, "Process Values", "Processing has started", "", 0, ref fireAgain)
+         * 
+         * Example of firing a warning event:
+         *  Dts.Events.FireWarning(14, "Process Values", "No values received for input", "", 0);
+         * */
+        #endregion
+
+        #region Help:  Using Integration Services connection managers in a script
+        /* Some types of connection managers can be used in this script task.  See the topic 
+         * "Working with Connection Managers Programatically" for details.
+         * 
+         * Example of using an ADO.Net connection manager:
+         *  object rawConnection = Dts.Connections["Sales DB"].AcquireConnection(Dts.Transaction);
+         *  SqlConnection myADONETConnection = (SqlConnection)rawConnection;
+         *  //Use the connection in some code here, then release the connection
+         *  Dts.Connections["Sales DB"].ReleaseConnection(rawConnection);
+         *
+         * Example of using a File connection manager
+         *  object rawConnection = Dts.Connections["Prices.zip"].AcquireConnection(Dts.Transaction);
+         *  string filePath = (string)rawConnection;
+         *  //Use the connection in some code here, then release the connection
+         *  Dts.Connections["Prices.zip"].ReleaseConnection(rawConnection);
+         * */
+        #endregion
+
+
+        /// <summary>
+        /// This method is called when this script task executes in the control flow.
+        /// Before returning from this method, set the value of Dts.TaskResult to indicate success or failure.
+        /// To open Help, press F1.
+        /// </summary>
+        public void Main()
+        {
+            long auditId = Convert.ToInt64(Dts.Variables["User::AuditID"].Value);
+            DateTime started = Convert.ToDateTime(Dts.Variables["System::StartTime"].Value);
+            TimeSpan elapsed = DateTime.Now - started;
+
+            string summary = string.Format(
+                "ETL run {0} on {1} finished in {2:0.0} sec",
+                auditId, Environment.MachineName, elapsed.TotalSeconds);
+
+            Dts.Variables["User::RunSummary"].Value = summary;
+
+            bool fireAgain = true;
+            Dts.Events.FireInformation(0, "SCR Build Summary", summary, string.Empty, 0, ref fireAgain);
+
+            Dts.TaskResult = (int)ScriptResults.Success;
+        }
+
+        #region ScriptResults declaration
+        /// <summary>
+        /// This enum provides a convenient shorthand within the scope of this class for setting the
+        /// result of the script.
+        /// 
+        /// This code was generated automatically.
+        /// </summary>
+        enum ScriptResults
+        {
+            Success = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Success,
+            Failure = Microsoft.SqlServer.Dts.Runtime.DTSExecResult.Failure
+        };
+        #endregion
+
+	}
+}]]></ProjectItem>
+          <ProjectItem
+            Name="ST_ca70cb3b27404cd6b4015b23a85e8f0b.csproj"
+            Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{29C0C7AE-3B2A-4F11-8197-7AEEDB099377}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ST_ca70cb3b27404cd6b4015b23a85e8f0b</RootNamespace>
+    <AssemblyName>ST_ca70cb3b27404cd6b4015b23a85e8f0b</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.ManagedDTS, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.ScriptTask, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+         <Generator>ResXFileCodeGenerator</Generator>
+         <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+             <AutoGen>True</AutoGen>
+         <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+         <Generator>SettingsSingleFileGenerator</Generator>
+         <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+         <AutoGen>True</AutoGen>
+         <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="ScriptMain.cs">
+         <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="ScriptTask"
+                           HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}"
+                           ApplicationType="usd"
+                           Language="cs"
+                           TemplatesPath=""
+                           DebugInfoCommandLine=""
+                           DebugInfoWorkingDir=""
+                           IconImageList=""/>
+        <Host Name="ScriptTask" GeneratedNamespace="$safeprojectname" IconIndex="">
+        </Host>
+        <ProjectClient>
+            <HostIdentifier>SSIS_ST170</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></ProjectItem>
+          <ProjectItem
+            Name="Project"
+            Encoding="UTF16LE"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="3.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:Language>msBuild</msb:Language>
+    <msb:CodeName>ST_ca70cb3b27404cd6b4015b23a85e8f0b</msb:CodeName>
+    <msb:DisplayName>ST_ca70cb3b27404cd6b4015b23a85e8f0b</msb:DisplayName>
+    <msb:ProjectId>{A409C857-2D93-4AF7-AD59-0788956066E8}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="ST_ca70cb3b27404cd6b4015b23a85e8f0b.csproj" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+    <msb:File Include="ScriptMain.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Settings.Designer.cs"
+            Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Settings.get_Default():ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Sett" +
+    "ings")]
+
+namespace ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\AssemblyInfo.cs"
+            Encoding="UTF8"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("ST_ca70cb3b27404cd6b4015b23a85e8f0b")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("ST_ca70cb3b27404cd6b4015b23a85e8f0b")]
+[assembly: AssemblyCopyright("Copyright @  2026")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.*")]]]></ProjectItem>
+          <ProjectItem
+            Name="Properties\Resources.Designer.cs"
+            Encoding="UTF8"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("ST_ca70cb3b27404cd6b4015b23a85e8f0b.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}]]></ProjectItem>
+          <BinaryItem
+            Name="ST_ca70cb3b27404cd6b4015b23a85e8f0b.dll">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDAO0ZBGsAAAAAAAAAAOAAIiALATAAABIAAAAIAAAAAAAAOjAA
+AAAgAAAAQAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACAAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAAOgvAABPAAAAAEAAAHgEAAAAAAAAAAAAAAAAAAAA
+AAAAAGAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAQBAAAAAgAAAAEgAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAAHgEAAAAQAAAAAYAAAAUAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAGAAAAACAAAAGgAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAAAc
+MAAAAAAAAEgAAAACAAUAfCEAALQNAAABAAAAAAAAADAvAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAABMwBwC4AAAAAQAAEQIoEAAACm8RAAAKcgEAAHBvEgAACm8T
+AAAKKBQAAAoKAigQAAAKbxEAAApyHQAAcG8SAAAKbxMAAAooFQAACgsoFgAACgcoFwAACgxyQQAA
+cAaMHgAAASgYAAAKEgIoGQAACowgAAABKBoAAAoNAigQAAAKbxEAAApylwAAcG8SAAAKCW8bAAAK
+FxMEAigQAAAKbxwAAAoWcrkAAHAJfh0AAAoWEgRvHgAACgIoEAAAChZvHwAACioeAiggAAAKKh4C
+KCEAAAoqrn4BAAAELR5y3QAAcNADAAACKCIAAApvIwAACnMkAAAKgAEAAAR+AQAABCoafgIAAAQq
+HgKAAgAABCoafgMAAAQqHgIoJQAACioucwgAAAaAAwAABCoAAEJTSkIBAAEAAAAAAAwAAAB2NC4w
+LjMwMzE5AAAAAAUAbAAAACgEAAAjfgAAlAQAABAGAAAjU3RyaW5ncwAAAACkCgAAUAEAACNVUwD0
+CwAAEAAAACNHVUlEAAAABAwAALABAAAjQmxvYgAAAAAAAAACAAABVx2iAQkDAAAA+gEzABYAAAEA
+AAAlAAAABQAAAAYAAAAJAAAAAQAAACUAAAACAAAAEAAAAAEAAAACAAAAAwAAAAQAAAABAAAABAAA
+AAEAAAABAAAAAACnAwEAAAAAAAYATwLEBAYA3gLEBAYAmwGgBA8AOAUAAAYAyAFNBAYAMgJNBAYA
+EwJNBAYAxQJNBAYAbwJNBAYAiAJNBAYA3wFNBAYA+gEWAwoAowJWAwoAGgFWAwYAvADYAwYA8APY
+AwYA3wPYAwYAfgGgBAYAvQXYAwYAbwTkBAYAXwQpBA4ATgGRAw4ArwGRAw4ANgEUBAYAYwHEBAoA
+fwNWAxIAegXFABIAdgDFAAYA6wXYAwYAAwDYAwYA3wXYAwYAfwDYAwYAMAPYAwoAfwRWAwYA5QDY
+AwYAhgDYAwYA/wVNBAAAAAAJAAAAAAABAAEAAQAQAPkDOQA5AAEAAQAAABAA6wRHBU0AAQADAAAB
+EACEBUcFYQADAAcAAwEAAJ0FAABFAAQACgARAOQDrgARAAoBsgARAGYAtgAGBjEAugBWgI0FvQBW
+gOoAvQBQIAAAAACGAP8DBgABABQhAAAAAIYYkwQGAAEAHCEAAAAAgxiTBAYAAQAkIQAAAACTCGsE
+wQABAFAhAAAAAJMI8gDGAAEAVyEAAAAAkwj+AMsAAQBfIQAAAACWCMQF0QACAGYhAAAAAIYYkwQG
+AAIAbiEAAAAAkRiZBNYAAgAAAAEAEAMJAJMEAQARAJMEBgAZAJMECgApAJMEEAAxAJMEEAA5AJME
+EABBAJMEEABJAJMEEABRAJMEEABZAJMEEABhAJMEEABpAJMEBgCRAJMEBgC5AJMEFQDJAJMEBgBx
+AJUFJQDRAHYFKgDZAM8DLwDhAPwCNQDpAAEAOQDpALoAPgB5APMFRAB5AD4ESQD5AKoAUgCBALME
+VgAJAbYFWgDhAAYDYgDRAKsFZwAJAQgGbQARAQQEcADRANAFAQBxAJMEBgCZAJMEBgAZAZgAewAZ
+AfsFhAChAJMEigDBAJMEBgAIABQApAAIABgAqQApAHMAEQEuAAsA6QAuABMA8gAuABsAEQEuACMA
+GgEuACsAQwEuADMAQwEuADsAQwEuAEMAGgEuAEsASQEuAFMAQwEuAFsAYAFDAGMAqQBJAHMAEQFh
+AHsAqQBjAGsAqQAbAAMAAQAEAAMAAABvBNoAAAASAd8AAADIBeQAAgAEAAMAAgAFAAUAAQAGAAUA
+AgAHAAcABIAAAAEAAABfJgZaAAAAAAAAOQAAAAQAAAAAAAAAAAAAAJIAXQAAAAAAEQAAAAAAAAAA
+AAAAmwA3AwAAAAAEAAAAAAAAAAAAAACSANgDAAAAABEAAAAAAAAAAAAAAJsAEgAAAAAAAAAAAAEA
+AAD1BAAABQACAAAAAFRvSW50NjQAPE1vZHVsZT4ATWljcm9zb2Z0LlNxbFNlcnZlci5NYW5hZ2Vk
+RFRTAHZhbHVlX18AU1RfY2E3MGNiM2IyNzQwNGNkNmI0MDE1YjIzYTg1ZThmMGIAbXNjb3JsaWIA
+ZGVmYXVsdEluc3RhbmNlAFZhcmlhYmxlAERvdWJsZQBSdW50aW1lVHlwZUhhbmRsZQBHZXRUeXBl
+RnJvbUhhbmRsZQBnZXRfTWFjaGluZU5hbWUAVG9EYXRlVGltZQBNaWNyb3NvZnQuU3FsU2VydmVy
+LkR0cy5SdW50aW1lAFR5cGUARmFpbHVyZQBnZXRfQ3VsdHVyZQBzZXRfQ3VsdHVyZQByZXNvdXJj
+ZUN1bHR1cmUAVlNUQVJUU2NyaXB0T2JqZWN0TW9kZWxCYXNlAEFwcGxpY2F0aW9uU2V0dGluZ3NC
+YXNlAEVkaXRvckJyb3dzYWJsZVN0YXRlAENvbXBpbGVyR2VuZXJhdGVkQXR0cmlidXRlAERlYnVn
+Z2VyTm9uVXNlckNvZGVBdHRyaWJ1dGUARGVidWdnYWJsZUF0dHJpYnV0ZQBFZGl0b3JCcm93c2Fi
+bGVBdHRyaWJ1dGUAQXNzZW1ibHlUaXRsZUF0dHJpYnV0ZQBBc3NlbWJseVRyYWRlbWFya0F0dHJp
+YnV0ZQBUYXJnZXRGcmFtZXdvcmtBdHRyaWJ1dGUAQXNzZW1ibHlDb25maWd1cmF0aW9uQXR0cmli
+dXRlAEFzc2VtYmx5RGVzY3JpcHRpb25BdHRyaWJ1dGUAQ29tcGlsYXRpb25SZWxheGF0aW9uc0F0
+dHJpYnV0ZQBBc3NlbWJseVByb2R1Y3RBdHRyaWJ1dGUAQXNzZW1ibHlDb3B5cmlnaHRBdHRyaWJ1
+dGUAU1NJU1NjcmlwdFRhc2tFbnRyeVBvaW50QXR0cmlidXRlAEFzc2VtYmx5Q29tcGFueUF0dHJp
+YnV0ZQBSdW50aW1lQ29tcGF0aWJpbGl0eUF0dHJpYnV0ZQBnZXRfVmFsdWUAc2V0X1ZhbHVlAHZh
+bHVlAFN5c3RlbS5SdW50aW1lLlZlcnNpb25pbmcAU3RyaW5nAE1pY3Jvc29mdC5TcWxTZXJ2ZXIu
+U2NyaXB0VGFzawBNaWNyb3NvZnQuU3FsU2VydmVyLkR0cy5UYXNrcy5TY3JpcHRUYXNrAFNjcmlw
+dE9iamVjdE1vZGVsAFN5c3RlbS5Db21wb25lbnRNb2RlbABTVF9jYTcwY2IzYjI3NDA0Y2Q2YjQw
+MTViMjNhODVlOGYwYi5kbGwAZ2V0X0l0ZW0AU3lzdGVtAEVudW0AcmVzb3VyY2VNYW4AVGltZVNw
+YW4AU2NyaXB0TWFpbgBGaXJlSW5mb3JtYXRpb24AU3lzdGVtLkNvbmZpZ3VyYXRpb24AU3lzdGVt
+Lkdsb2JhbGl6YXRpb24Ab3BfU3VidHJhY3Rpb24AU3lzdGVtLlJlZmxlY3Rpb24AQ3VsdHVyZUlu
+Zm8AZ2V0X1Jlc291cmNlTWFuYWdlcgBFdmVudHNPYmplY3RXcmFwcGVyAC5jdG9yAC5jY3RvcgBT
+eXN0ZW0uRGlhZ25vc3RpY3MAZ2V0X1RvdGFsU2Vjb25kcwBTeXN0ZW0uUnVudGltZS5Db21waWxl
+clNlcnZpY2VzAFN5c3RlbS5SZXNvdXJjZXMAU1RfY2E3MGNiM2IyNzQwNGNkNmI0MDE1YjIzYTg1
+ZThmMGIuUHJvcGVydGllcy5SZXNvdXJjZXMucmVzb3VyY2VzAERlYnVnZ2luZ01vZGVzAFNUX2Nh
+NzBjYjNiMjc0MDRjZDZiNDAxNWIyM2E4NWU4ZjBiLlByb3BlcnRpZXMAZ2V0X1ZhcmlhYmxlcwBT
+ZXR0aW5ncwBTdWNjZXNzAGdldF9EdHMAU2NyaXB0UmVzdWx0cwBnZXRfRXZlbnRzAEZvcm1hdABP
+YmplY3QAZ2V0X0RlZmF1bHQAc2V0X1Rhc2tSZXN1bHQARW52aXJvbm1lbnQAQ29udmVydABnZXRf
+Tm93AGdldF9Bc3NlbWJseQBFbXB0eQAAAAAbVQBzAGUAcgA6ADoAQQB1AGQAaQB0AEkARAAAI1MA
+eQBzAHQAZQBtADoAOgBTAHQAYQByAHQAVABpAG0AZQAAVUUAVABMACAAcgB1AG4AIAB7ADAAfQAg
+AG8AbgAgAHsAMQB9ACAAZgBpAG4AaQBzAGgAZQBkACAAaQBuACAAewAyADoAMAAuADAAfQAgAHMA
+ZQBjAAAhVQBzAGUAcgA6ADoAUgB1AG4AUwB1AG0AbQBhAHIAeQAAI1MAQwBSACAAQgB1AGkAbABk
+ACAAUwB1AG0AbQBhAHIAeQAAcVMAVABfAGMAYQA3ADAAYwBiADMAYgAyADcANAAwADQAYwBkADYA
+YgA0ADAAMQA1AGIAMgAzAGEAOAA1AGUAOABmADAAYgAuAFAAcgBvAHAAZQByAHQAaQBlAHMALgBS
+AGUAcwBvAHUAcgBjAGUAcwAAAOU3d8Z5ZdpCvStdlyMAr+EABCABAQgDIAABBSABARERBCABAQ4F
+IAEBEVkJBwUKET0RQQ4CBCAAEmkEIAASbQUgARJxHAMgABwEAAEKHAUAARE9HAQAABE9CAACEUER
+PRE9AwAADgMgAA0HAAQODhwcHAQgAQEcBSAAEoCJAgYOCiAGAQgODg4IEAIIAAESgI0RgJEFIAAS
+gJUHIAIBDhKAlQi3elxWGTTgiQiJhF3NgIDMkQQAAAAABAEAAAADBhJRAwYSVQMGEhACBggDBhEU
+BAAAElEEAAASVQUAAQESVQQAABIQAwAAAQQIABJRBAgAElUECAASEAgBAAgAAAAAAB4BAAEAVAIW
+V3JhcE5vbkV4Y2VwdGlvblRocm93cwEIAQACAAAAAAAoAQAjU1RfY2E3MGNiM2IyNzQwNGNkNmI0
+MDE1YjIzYTg1ZThmMGIAAAUBAAAAABYBABFDb3B5cmlnaHQgQCAgMjAyNgAATQEAHC5ORVRGcmFt
+ZXdvcmssVmVyc2lvbj12NC43LjIBAFQOFEZyYW1ld29ya0Rpc3BsYXlOYW1lFC5ORVQgRnJhbWV3
+b3JrIDQuNy4yAAC0AAAAzsrvvgEAAACRAAAAbFN5c3RlbS5SZXNvdXJjZXMuUmVzb3VyY2VSZWFk
+ZXIsIG1zY29ybGliLCBWZXJzaW9uPTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5
+VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OSNTeXN0ZW0uUmVzb3VyY2VzLlJ1bnRpbWVSZXNvdXJjZVNl
+dAIAAAAAAAAAAAAAAFBBRFBBRFC0AAAAEDAAAAAAAAAAAAAAKjAAAAAgAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAABwwAAAAAAAAAAAAAAAAX0NvckRsbE1haW4AbXNjb3JlZS5kbGwAAAAAAP8lACAAEAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAEAEAAAABgAAIAAAAAAAAAAAAAAAAAAAAEAAQAAADAAAIAAAAAAAAAAAAAAAAAAAAEAAAAA
+AEgAAABYQAAAGgQAAAAAAAAAAAAAGgQ0AAAAVgBTAF8AVgBFAFIAUwBJAE8ATgBfAEkATgBGAE8A
+AAAAAL0E7/4AAAEAAAABAAZaXyYAAAEABlpfJj8AAAAAAAAABAAAAAIAAAAAAAAAAAAAAAAAAABE
+AAAAAQBWAGEAcgBGAGkAbABlAEkAbgBmAG8AAAAAACQABAAAAFQAcgBhAG4AcwBsAGEAdABpAG8A
+bgAAAAAAAACwBHoDAAABAFMAdAByAGkAbgBnAEYAaQBsAGUASQBuAGYAbwAAAFYDAAABADAAMAAw
+ADAAMAA0AGIAMAAAABoAAQABAEMAbwBtAG0AZQBuAHQAcwAAAAAAAAAiAAEAAQBDAG8AbQBwAGEA
+bgB5AE4AYQBtAGUAAAAAAAAAAABwACQAAQBGAGkAbABlAEQAZQBzAGMAcgBpAHAAdABpAG8AbgAA
+AAAAUwBUAF8AYwBhADcAMABjAGIAMwBiADIANwA0ADAANABjAGQANgBiADQAMAAxADUAYgAyADMA
+YQA4ADUAZQA4AGYAMABiAAAAPgAPAAEARgBpAGwAZQBWAGUAcgBzAGkAbwBuAAAAAAAxAC4AMAAu
+ADkAOAAyADMALgAyADMAMAA0ADYAAAAAAHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAA
+UwBUAF8AYwBhADcAMABjAGIAMwBiADIANwA0ADAANABjAGQANgBiADQAMAAxADUAYgAyADMAYQA4
+ADUAZQA4AGYAMABiAC4AZABsAGwAAABIABIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQA
+AABDAG8AcAB5AHIAaQBnAGgAdAAgAEAAIAAgADIAMAAyADYAAAAqAAEAAQBMAGUAZwBhAGwAVABy
+AGEAZABlAG0AYQByAGsAcwAAAAAAAAAAAHgAKAABAE8AcgBpAGcAaQBuAGEAbABGAGkAbABlAG4A
+YQBtAGUAAABTAFQAXwBjAGEANwAwAGMAYgAzAGIAMgA3ADQAMAA0AGMAZAA2AGIANAAwADEANQBi
+ADIAMwBhADgANQBlADgAZgAwAGIALgBkAGwAbAAAAGgAJAABAFAAcgBvAGQAdQBjAHQATgBhAG0A
+ZQAAAAAAUwBUAF8AYwBhADcAMABjAGIAMwBiADIANwA0ADAANABjAGQANgBiADQAMAAxADUAYgAy
+ADMAYQA4ADUAZQA4AGYAMABiAAAAQgAPAAEAUAByAG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAA
+MQAuADAALgA5ADgAMgAzAC4AMgAzADAANAA2AAAAAABGAA8AAQBBAHMAcwBlAG0AYgBsAHkAIABW
+AGUAcgBzAGkAbwBuAAAAMQAuADAALgA5ADgAMgAzAC4AMgAzADAANAA2AAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAADAAAADwwAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==</BinaryItem>
+        </ScriptProject>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Load Dimensions"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{51E322F1-6E9C-4727-B9A4-909332A5E6AC}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Load Dimensions">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Load Dimensions\EPT Dimensions"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{20EFC508-CBF0-41F3-975A-9BFC5929BC68}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT Dimensions"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>01_Load_Dimensions.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Load Facts"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{55B641D6-039D-472B-80DE-4924E6ECB348}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Load Facts">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Load Facts\EPT Facts"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{48A28642-1415-46FD-B219-D936BF860A7E}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="EPT Facts"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>02_Load_Facts.dtsx.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ Quality Checks"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{0C259929-1240-469C-9089-4F5410EB5870}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ Quality Checks">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Quality Checks\DFT Collect DQ Issues"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{3C8094FF-D33C-48F5-AFA8-A513734A91CB}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DFT Collect DQ Issues"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DCV Buses"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Inputs[Data Conversion Input].Columns[EntityID]"
+                          cachedDataType="i4"
+                          cachedName="EntityID"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[EntityID]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Output].Columns[BusinessKey]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Output].Columns[BusinessKey]"
+                          name="BusinessKey"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[EntityID]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers"
+                  componentClassID="Microsoft.DataConvert"
+                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Data Conversion"
+                  name="DCV Customers"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Inputs[Data Conversion Input]"
+                      name="Data Conversion Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Inputs[Data Conversion Input].Columns[EntityID]"
+                          cachedDataType="i4"
+                          cachedName="EntityID"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[EntityID]" />
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Output]"
+                      exclusionGroup="1"
+                      name="Data Conversion Output"
+                      synchronousInputId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Output].Columns[BusinessKey]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Output].Columns[BusinessKey]"
+                          name="BusinessKey"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Specifies the input column used as the source of data for the conversion."
+                              name="SourceInputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[EntityID]}</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Data Conversion Error Output"
+                      synchronousInputId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Inputs[Data Conversion Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="DST DQ Issues"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[etl].[ErrorRows]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1251</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Connections[OleDbConnection]"
+                      connectionManagerID="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DESKTOP-NJFJP6I.ExcursionsDW.sa]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].Columns[SourceTable]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="SourceTable"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[SourceTable]" />
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].Columns[ErrorType]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="ErrorType"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[ErrorType]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorType]" />
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].Columns[ErrorDescription]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="ErrorDescription"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDescription]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorDescription]" />
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].Columns[BusinessKey]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="BusinessKey"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[BusinessKey]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[BusinessKey]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[ErrorID]"
+                          dataType="i8"
+                          name="ErrorID" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[AuditID]"
+                          dataType="i8"
+                          name="AuditID" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          name="SourceTable" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[BusinessKey]"
+                          dataType="wstr"
+                          length="100"
+                          name="BusinessKey" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          name="ErrorType" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          name="ErrorDescription" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[RowData]"
+                          dataType="nText"
+                          name="RowData" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input].ExternalColumns[LoggedAt]"
+                          dataType="dbTimeStamp2"
+                          name="LoggedAt" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="SRC BusesDQ"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT BusID AS EntityID,
+       CAST(N'dbo.Buses' AS NVARCHAR(128)) AS SourceTable,
+       CAST(N'Bus not active' AS NVARCHAR(100)) AS ErrorType,
+       CAST(N'Автобус не в робочому стані (ремонт або списаний)' AS NVARCHAR(500)) AS ErrorDescription
+FROM dbo.Buses
+WHERE Status &lt;&gt; N'Active'</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1251</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Connections[OleDbConnection]"
+                      connectionManagerID="{E42B8AA3-825B-448E-8874-7FEDA2B60146}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DESKTOP-NJFJP6I.ExcursionsDB.sa]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[EntityID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[EntityID]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[EntityID]"
+                          name="EntityID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[SourceTable]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[SourceTable]"
+                          length="128"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[SourceTable]"
+                          name="SourceTable"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorType]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorType]"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorType]"
+                          name="ErrorType"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorDescription]"
+                          length="500"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]"
+                          name="ErrorDescription"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[EntityID]"
+                          dataType="i4"
+                          name="EntityID" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          name="SourceTable" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          name="ErrorType" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          name="ErrorDescription" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[EntityID]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[EntityID]"
+                          name="EntityID" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[SourceTable]"
+                          name="SourceTable" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorType]"
+                          name="ErrorType" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorDescription]"
+                          name="ErrorDescription" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="SRC CustomersDQ"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CustomerID AS EntityID,
+       CAST(N'dbo.Customers' AS NVARCHAR(128)) AS SourceTable,
+       CAST(N'Missing email' AS NVARCHAR(100)) AS ErrorType,
+       CAST(N'Для замовника не вказано email' AS NVARCHAR(500)) AS ErrorDescription
+FROM dbo.Customers
+WHERE Email IS NULL</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1251</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Connections[OleDbConnection]"
+                      connectionManagerID="{E42B8AA3-825B-448E-8874-7FEDA2B60146}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DESKTOP-NJFJP6I.ExcursionsDB.sa]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[EntityID]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[EntityID]"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[EntityID]"
+                          name="EntityID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[SourceTable]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[SourceTable]"
+                          length="128"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[SourceTable]"
+                          name="SourceTable"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorType]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorType]"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorType]"
+                          name="ErrorType"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorDescription]"
+                          length="500"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]"
+                          name="ErrorDescription"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[EntityID]"
+                          dataType="i4"
+                          name="EntityID" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          name="SourceTable" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          name="ErrorType" />
+                        <externalMetadataColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].ExternalColumns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          name="ErrorDescription" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[EntityID]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[EntityID]"
+                          name="EntityID" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[SourceTable]"
+                          name="SourceTable" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorType]"
+                          name="ErrorType" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorDescription]"
+                          name="ErrorDescription" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues"
+                  componentClassID="Microsoft.UnionAll"
+                  contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+                  name="UNA Issues"
+                  version="1">
+                  <inputs>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1]"
+                      name="Union All Input 1">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1].Columns[EntityID]"
+                          cachedDataType="i4"
+                          cachedName="EntityID"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[EntityID]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[EntityID]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1].Columns[SourceTable]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="SourceTable"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[SourceTable]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1].Columns[ErrorType]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="ErrorType"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorType]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorType]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1].Columns[ErrorDescription]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="ErrorDescription"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorDescription]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1].Columns[BusinessKey]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="BusinessKey"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Output].Columns[BusinessKey]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[BusinessKey]}</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2]"
+                      hasSideEffects="true"
+                      name="Union All Input 2">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2].Columns[EntityID]"
+                          cachedDataType="i4"
+                          cachedName="EntityID"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[EntityID]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[EntityID]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2].Columns[SourceTable]"
+                          cachedDataType="wstr"
+                          cachedLength="128"
+                          cachedName="SourceTable"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[SourceTable]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[SourceTable]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2].Columns[ErrorType]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="ErrorType"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorType]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorType]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2].Columns[ErrorDescription]"
+                          cachedDataType="wstr"
+                          cachedLength="500"
+                          cachedName="ErrorDescription"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output].Columns[ErrorDescription]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorDescription]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2].Columns[BusinessKey]"
+                          cachedDataType="wstr"
+                          cachedLength="100"
+                          cachedName="BusinessKey"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Output].Columns[BusinessKey]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[BusinessKey]}</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                    <input
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 3]"
+                      dangling="true"
+                      hasSideEffects="true"
+                      name="Union All Input 3">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1]"
+                      name="Union All Output 1">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[EntityID]"
+                          dataType="i4"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[EntityID]"
+                          name="EntityID" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[SourceTable]"
+                          dataType="wstr"
+                          length="128"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[SourceTable]"
+                          name="SourceTable" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorType]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorType]"
+                          name="ErrorType" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorDescription]"
+                          dataType="wstr"
+                          length="500"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[ErrorDescription]"
+                          name="ErrorDescription" />
+                        <outputColumn
+                          refId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[BusinessKey]"
+                          dataType="wstr"
+                          length="100"
+                          lineageId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1].Columns[BusinessKey]"
+                          name="BusinessKey" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Data Conversion Output]"
+                  endId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 1]"
+                  name="Data Conversion Output"
+                  startId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Data Conversion Output1]"
+                  endId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Inputs[Union All Input 2]"
+                  name="Data Conversion Output"
+                  startId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Outputs[Data Conversion Output]" />
+                <path
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[OLE DB Source Output]"
+                  endId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers.Inputs[Data Conversion Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[OLE DB Source Output1]"
+                  endId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses.Inputs[Data Conversion Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Union All Output 1]"
+                  endId="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues.Inputs[OLE DB Destination Input]"
+                  name="Union All Output 1"
+                  startId="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues.Outputs[Union All Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Quality Checks\FEL Check Tables"
+          DTS:CreationName="STOCK:FOREACHLOOP"
+          DTS:Description="Foreach Loop Container"
+          DTS:DTSID="{42E4A18E-DEDB-4B52-8032-D108E0D27FB0}"
+          DTS:ExecutableType="STOCK:FOREACHLOOP"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="FEL Check Tables">
+          <DTS:ForEachEnumerator
+            DTS:CreationName="Microsoft.ForEachADOEnumerator"
+            DTS:DTSID="{52B4E1EB-A9C3-4722-A96E-A7B3643B956A}"
+            DTS:ObjectName="{52B4E1EB-A9C3-4722-A96E-A7B3643B956A}">
+            <DTS:ObjectData>
+              <FEEADO
+                EnumType="EnumerateRowsInFirstTable"
+                VarName="User::CheckList" />
+            </DTS:ObjectData>
+          </DTS:ForEachEnumerator>
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\SEQ Quality Checks\FEL Check Tables\SQL Count Rows"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{81257C00-6646-4920-893A-1573D8A68DBA}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL Count Rows"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:PropertyExpression
+                DTS:Name="SqlStatementSource">"INSERT INTO etl.DqRowCounts (AuditID, TableName, SourceRows, DwRows) SELECT " + (DT_WSTR, 20) @[User::AuditID] + ", N'" + @[User::TableName] + "', (SELECT COUNT_BIG(*) FROM ExcursionsDB.dbo." + @[User::SourceTable] + "), (SELECT COUNT_BIG(*) FROM dbo." + @[User::TableName] + ")"</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+                  SQLTask:SqlStatementSource="INSERT INTO etl.DqRowCounts (AuditID, TableName, SourceRows, DwRows) SELECT 0, N'', (SELECT COUNT_BIG(*) FROM ExcursionsDB.dbo.), (SELECT COUNT_BIG(*) FROM dbo.)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:ForEachVariableMappings>
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{03FD5272-C3B9-4311-A897-89E22B6439E8}"
+              DTS:ObjectName="{03FD5272-C3B9-4311-A897-89E22B6439E8}"
+              DTS:ValueIndex="0"
+              DTS:VariableName="User::TableName" />
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{86A4DF6A-6AA5-4E9E-84A6-FB45FCE187E0}"
+              DTS:ObjectName="{86A4DF6A-6AA5-4E9E-84A6-FB45FCE187E0}"
+              DTS:ValueIndex="1"
+              DTS:VariableName="User::SourceTable" />
+          </DTS:ForEachVariableMappings>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Quality Checks\SQL Clear DQ Issues"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{F86F9477-F6B7-412B-BECA-F12DFC001230}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Clear DQ Issues"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+              SQLTask:SqlStatementSource="DELETE FROM etl.ErrorRows WHERE ErrorType IN (N'Missing email', N'Bus not active');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ Quality Checks\SQL Load CheckList"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3D23E9B2-C34E-4AA7-A910-45E81C88C21B}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Load CheckList"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+              SQLTask:SqlStatementSource="SELECT TableName, SourceTable FROM etl.DqCheckList ORDER BY TableName"
+              SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::CheckList" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{A32D87CA-1651-4247-A902-AE55CB0FE224}"
+          DTS:From="Package\SEQ Quality Checks\SQL Load CheckList"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\SEQ Quality Checks\FEL Check Tables" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{A60CEA03-C22C-4D75-B687-2CD8EE021FF5}"
+          DTS:From="Package\SEQ Quality Checks\FEL Check Tables"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 1"
+          DTS:To="Package\SEQ Quality Checks\SQL Clear DQ Issues" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{B810685B-97DC-4C19-97A9-E8AC8732D5B3}"
+          DTS:From="Package\SEQ Quality Checks\SQL Clear DQ Issues"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint 2"
+          DTS:To="Package\SEQ Quality Checks\DFT Collect DQ Issues" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit End"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{DB91795E-807F-47C1-AA67-86CB05CEFB53}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit End"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+          SQLTask:SqlStatementSource="DECLARE @rows INT = (SELECT COUNT(*) FROM dbo.FactExcursions)&#xA;                  + (SELECT COUNT(*) FROM dbo.FactPayments)&#xA;                  + (SELECT COUNT(*) FROM dbo.FactInvoices);&#xA;EXEC etl.usp_AuditEnd ?, N'Success', @rows, NULL, NULL, NULL, ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="20"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RunSummary"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Audit Start"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{D7B5C9C3-024A-4029-85B7-70C8429990A6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Audit Start"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+          SQLTask:SqlStatementSource="EXEC etl.usp_AuditStart ?, N'ExcursionsDW', ? OUTPUT;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="20"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B0EC4F07-B301-482E-8885-79699EBE0AC3}"
+      DTS:From="Package\SQL Audit Start"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SEQ Load Dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{DE8E889D-8203-4F9A-965E-E65F2228D468}"
+      DTS:From="Package\SEQ Load Dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SEQ Load Facts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{1E24BFC4-4809-4CEC-855F-B537EC5CD051}"
+      DTS:From="Package\SCR Build Summary"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL Audit End" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{88F1E556-D167-4343-9219-9BACDE26F7D3}"
+      DTS:From="Package\SEQ Load Facts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SEQ Quality Checks" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{A7E6CC2C-2101-47A1-A526-FC6D7FB2011F}"
+      DTS:From="Package\SEQ Quality Checks"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\SCR Build Summary" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{5B9ACD0E-440D-4F30-BF8A-7183E73B9A47}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{CBE94411-2DD3-4C60-A30E-C5EBDA3143F8}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Log Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{206649E9-B95B-4E49-9B09-13BC4E0F73DC}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Log Error"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{57F25307-05D8-4C01-BE7B-53A26CBA94E8}"
+              SQLTask:SqlStatementSource="DECLARE @msg NVARCHAR(2000) = LEFT(?, 2000);&#xA;EXEC etl.usp_AuditEnd ?, N'Failed', NULL, NULL, NULL, NULL, @msg;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::AuditID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="20"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SCR Build Summary"
+          TopLeft="425.71428662052,587.964705380303" />
+        <NodeLayout
+          Size="153.6,41.6"
+          Id="Package\SEQ Load Dimensions\EPT Dimensions"
+          TopLeft="53.6285717402794,25.6705880543146" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="240.8,122.4"
+          Size="240.8,165.6"
+          Id="Package\SEQ Load Dimensions"
+          TopLeft="83.5714287493302,68.0588234697556" />
+        <NodeLayout
+          Size="124,41.6"
+          Id="Package\SEQ Load Facts\EPT Facts"
+          TopLeft="77.4857146567229,26.7647056309925" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="268,123.2"
+          Size="268,166.4"
+          Id="Package\SEQ Load Facts"
+          TopLeft="74.285714443849,268.411764470609" />
+        <NodeLayout
+          Size="183.2,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues"
+          TopLeft="46.8408165437487,376.820167689947" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\SEQ Quality Checks\FEL Check Tables\SQL Count Rows"
+          TopLeft="26.657143065455,16.1529410122484" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="244.8,111.2"
+          Size="244.8,154.4"
+          Id="Package\SEQ Quality Checks\FEL Check Tables"
+          TopLeft="15.6000002341611,102.517646893931" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\SEQ Quality Checks\SQL Clear DQ Issues"
+          TopLeft="44.8000002128738,300.904201315841" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\SEQ Quality Checks\SQL Load CheckList"
+          TopLeft="52.359184009723,21.0554620703493" />
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint]"
+          TopLeft="137.779592121942,62.6554620703493">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.8621848235818"
+              Start="0,0"
+              End="0,32.3621848235818">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.3621848235818" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint 1]"
+          TopLeft="135.400000223517,256.917646893931">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.9865544219098"
+              Start="0,0"
+              End="0,36.4865544219098">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.4865544219098" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks.PrecedenceConstraints[Constraint 2]"
+          TopLeft="135.620408378311,342.504201315841">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.3159663741063"
+              Start="0,0"
+              End="0,26.8159663741063">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.8159663741063" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="304,473.6"
+          Size="304,516.8"
+          Id="Package\SEQ Quality Checks"
+          TopLeft="55.0000001170804,458.247058668692" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\SQL Audit End"
+          TopLeft="455.000000968576,499.952940932483" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\SQL Audit Start"
+          TopLeft="128.571428845123,3.05882352673057" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="203.871428797227,44.6588235267306">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.399999943025"
+              Start="0,0"
+              End="0,15.899999943025">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.899999943025" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="206.12857159659,233.658823469756">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.7529410008536"
+              Start="0,0"
+              End="0,27.2529410008536">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.2529410008536" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="511.71428662052,587.964705380303">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16.0857143480559,-46.4117644478192"
+              Start="0,0"
+              End="16.0857143480559,-38.9117644478192">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-19.2058822239096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-19.2058822239096"
+                    Point2="0,-23.2058822239096"
+                    Point3="4,-23.2058822239096" />
+                  <mssgle:LineSegment
+                    End="12.0857143480559,-23.2058822239096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12.0857143480559,-23.2058822239096"
+                    Point2="16.0857143480559,-23.2058822239096"
+                    Point3="16.0857143480559,-27.2058822239096" />
+                  <mssgle:LineSegment
+                    End="16.0857143480559,-38.9117644478192" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="207.642857280465,434.811764470609">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.4352941980825"
+              Start="0,0"
+              End="0,15.9352941980825">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9352941980825" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="359.00000011708,716.647058668692">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="66.7142865034393,-107.882353288389"
+              Start="0,0"
+              End="59.2142865034393,-107.882353288389">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="29.3571432517197,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.3571432517197,0"
+                    Point2="33.3571432517197,0"
+                    Point3="33.3571432517197,-4" />
+                  <mssgle:LineSegment
+                    End="33.3571432517197,-103.882353288389" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.3571432517197,-103.882353288389"
+                    Point2="33.3571432517197,-107.882353288389"
+                    Point3="37.3571432517197,-107.882353288389" />
+                  <mssgle:LineSegment
+                    End="59.2142865034393,-107.882353288389" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package.EventHandlers[OnError]\SQL Log Error"
+          TopLeft="51.9999992251395,42.4999993667006" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\SEQ Quality Checks\DFT Collect DQ Issues">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151.2,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Customers"
+          TopLeft="150.714286035117,136.882352821194" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ"
+          TopLeft="143.571428877054,63.4705881796597" />
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[OLE DB Source Output]"
+          TopLeft="226.142857456086,105.07058817966">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.811764641534"
+              Start="0,0"
+              End="0,24.311764641534">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.311764641534" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="143.2,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ"
+          TopLeft="450.714286673738,66.5294117063903" />
+        <NodeLayout
+          Size="128.8,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\DCV Buses"
+          TopLeft="455.000000968575,136.117646939511" />
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[OLE DB Source Output1]"
+          TopLeft="520.857143821157,108.12941170639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.9882352331208"
+              Start="0,0"
+              End="0,20.4882352331208">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.4882352331208" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="132,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\UNA Issues"
+          TopLeft="314.285714954746,220.999999806285" />
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Data Conversion Output]"
+          TopLeft="226.314286035117,178.482352821194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="133.304762252963,42.5176469850909"
+              Start="0,0"
+              End="133.304762252963,35.0176469850909">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.2050721648144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.2050721648144"
+                    Point2="0,25.2050721648144"
+                    Point3="4,25.2050721648144" />
+                  <mssgle:LineSegment
+                    End="129.304762252963,25.2050721648144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="129.304762252963,25.2050721648144"
+                    Point2="133.304762252963,25.2050721648144"
+                    Point3="133.304762252963,29.2050721648144" />
+                  <mssgle:LineSegment
+                    End="133.304762252963,35.0176469850909" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Data Conversion Output1]"
+          TopLeft="519.400000968575,177.717646939511">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-118.447619347162,43.2823528667738"
+              Start="0,0"
+              End="-118.447619347162,35.7823528667738">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.6584008012611" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.6584008012611"
+                    Point2="0,25.6584008012611"
+                    Point3="-4,25.6584008012611" />
+                  <mssgle:LineSegment
+                    End="-114.447619347162,25.6584008012611" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-114.447619347162,25.6584008012611"
+                    Point2="-118.447619347162,25.6584008012611"
+                    Point3="-118.447619347162,29.6584008012611" />
+                  <mssgle:LineSegment
+                    End="-118.447619347162,35.7823528667738" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="148.8,41.6"
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues"
+          TopLeft="302.14285778604,286.764705630993" />
+        <EdgeLayout
+          Id="Package\SEQ Quality Checks\DFT Collect DQ Issues.Paths[Union All Output 1]"
+          TopLeft="378.414286370393,262.599999806285">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.1647058247079"
+              Start="0,0"
+              End="0,16.6647058247079">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6647058247079" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC CustomersDQ">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ Quality Checks\DFT Collect DQ Issues\SRC BusesDQ">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\SEQ Quality Checks\DFT Collect DQ Issues\DST DQ Issues">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
