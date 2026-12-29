@@ -1,0 +1,21 @@
+# Резервні копії та файли баз даних (великі, відтворюються скриптами)
+*.bak
+*.mdf
+*.ldf
+*.ndf
+*.abf
+*.trn
+
+# Visual Studio / SSDT
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.dtproj.user
+
+# Тимчасові файли ОС та Office
+Thumbs.db
+.DS_Store
+~$*
+*.tmp
