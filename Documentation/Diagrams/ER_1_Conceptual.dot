@@ -1,0 +1,27 @@
+digraph G { rankdir=TB; splines=true; nodesep=0.5; ranksep=0.8; dpi=200; graph [fontname="Liberation Sans Narrow", pad=0.15];
+node [shape=plain, fontname="Liberation Sans Narrow", fontsize=10]; edge [fontname="Liberation Sans Narrow", fontsize=10, color="#455a64", penwidth=1.3, dir=both, arrowtail=teetee, arrowhead=crowodot, arrowsize=1.0];
+"Категорія маршруту" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#78909c"><FONT COLOR="white" POINT-SIZE="13"><B>Категорія маршруту</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• назва<BR ALIGN="LEFT"/>• опис<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Місто" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#78909c"><FONT COLOR="white" POINT-SIZE="13"><B>Місто</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• назва<BR ALIGN="LEFT"/>• область<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Модель автобуса" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#78909c"><FONT COLOR="white" POINT-SIZE="13"><B>Модель автобуса</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• виробник<BR ALIGN="LEFT"/>• назва моделі<BR ALIGN="LEFT"/>• місткість<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+{rank=same; "Категорія маршруту" -> "Місто" -> "Модель автобуса" [style=invis];}
+"Маршрут" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#1565c0"><FONT COLOR="white" POINT-SIZE="13"><B>Маршрут</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• назва<BR ALIGN="LEFT"/>• відстань<BR ALIGN="LEFT"/>• тривалість<BR ALIGN="LEFT"/>• базова ціна за особу<BR ALIGN="LEFT"/>• ознака чинності<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Замовник" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#1565c0"><FONT COLOR="white" POINT-SIZE="13"><B>Замовник</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• тип (особа / організація)<BR ALIGN="LEFT"/>• назва або ПІБ<BR ALIGN="LEFT"/>• телефон<BR ALIGN="LEFT"/>• email<BR ALIGN="LEFT"/>• дата реєстрації<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Автобус" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#1565c0"><FONT COLOR="white" POINT-SIZE="13"><B>Автобус</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• державний номер<BR ALIGN="LEFT"/>• рік випуску<BR ALIGN="LEFT"/>• дата купівлі<BR ALIGN="LEFT"/>• стан<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+{rank=same; "Маршрут" -> "Замовник" -> "Автобус" [style=invis];}
+"Шофер" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#1565c0"><FONT COLOR="white" POINT-SIZE="13"><B>Шофер</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• ПІБ<BR ALIGN="LEFT"/>• дата народження<BR ALIGN="LEFT"/>• номер посвідчення<BR ALIGN="LEFT"/>• категорія<BR ALIGN="LEFT"/>• дата прийому<BR ALIGN="LEFT"/>• телефон<BR ALIGN="LEFT"/>• ознака чинності<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Екскурсія" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#e65100"><FONT COLOR="white" POINT-SIZE="13"><B>Екскурсія</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• початок<BR ALIGN="LEFT"/>• завершення<BR ALIGN="LEFT"/>• кількість пасажирів<BR ALIGN="LEFT"/>• вартість<BR ALIGN="LEFT"/>• статус<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Рахунок" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white" POINT-SIZE="13"><B>Рахунок</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• номер<BR ALIGN="LEFT"/>• дата виставлення<BR ALIGN="LEFT"/>• строк оплати<BR ALIGN="LEFT"/>• сума<BR ALIGN="LEFT"/>• статус<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+{rank=same; "Шофер" -> "Екскурсія" -> "Рахунок" [style=invis];}
+"Платіж" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#2e7d32"><FONT COLOR="white" POINT-SIZE="13"><B>Платіж</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">• дата<BR ALIGN="LEFT"/>• сума<BR ALIGN="LEFT"/>• спосіб оплати<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+"Місто" -> "Маршрут" [label=" починається в "];
+"Місто" -> "Маршрут" [label=" закінчується в "];
+"Місто" -> "Замовник" [label=" проживає в "];
+"Категорія маршруту" -> "Маршрут" [label=" належить до "];
+"Модель автобуса" -> "Автобус" [label=" має модель "];
+"Маршрут" -> "Екскурсія" [label=" проходить за "];
+"Автобус" -> "Екскурсія" [label=" виконується на "];
+"Шофер" -> "Екскурсія" [label=" веде "];
+"Замовник" -> "Екскурсія" [label=" замовляє "];
+"Екскурсія" -> "Рахунок" [label=" виставляється за "];
+"Рахунок" -> "Платіж" [label=" погашає "];
+}

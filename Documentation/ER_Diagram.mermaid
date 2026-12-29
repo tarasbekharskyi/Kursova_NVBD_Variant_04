@@ -1,0 +1,97 @@
+erDiagram
+    CITIES ||--o{ ROUTES : "departure"
+    CITIES ||--o{ ROUTES : "destination"
+    CITIES ||--o{ CUSTOMERS : "lives in"
+    ROUTE_CATEGORIES ||--o{ ROUTES : "classifies"
+    BUS_MODELS ||--o{ BUSES : "defines"
+    ROUTES ||--o{ EXCURSIONS : "performed as"
+    BUSES ||--o{ EXCURSIONS : "serves"
+    DRIVERS ||--o{ EXCURSIONS : "drives"
+    CUSTOMERS ||--o{ EXCURSIONS : "orders"
+    EXCURSIONS ||--o{ INVOICES : "billed by"
+    INVOICES ||--o{ PAYMENTS : "paid by"
+
+    CITIES {
+        int CityID PK
+        nvarchar CityName UK
+        nvarchar Region
+    }
+    ROUTE_CATEGORIES {
+        int CategoryID PK
+        nvarchar CategoryName UK
+        nvarchar Description
+    }
+    ROUTES {
+        int RouteID PK
+        nvarchar RouteName UK
+        int CategoryID FK
+        int DepartureCityID FK
+        int DestinationCityID FK
+        decimal DistanceKm
+        decimal DurationHours
+        decimal BasePricePerPerson
+        bit IsActive
+    }
+    BUS_MODELS {
+        int BusModelID PK
+        nvarchar Manufacturer "UK(Manufacturer,ModelName)"
+        nvarchar ModelName "UK(Manufacturer,ModelName)"
+        smallint Capacity
+    }
+    BUSES {
+        int BusID PK
+        nvarchar PlateNumber UK
+        int BusModelID FK
+        smallint ManufactureYear
+        date PurchaseDate
+        nvarchar Status
+    }
+    DRIVERS {
+        int DriverID PK
+        nvarchar LastName
+        nvarchar FirstName
+        nvarchar MiddleName
+        date BirthDate
+        nvarchar LicenseNumber UK
+        nvarchar LicenseCategory
+        date HireDate
+        nvarchar Phone
+        bit IsActive
+    }
+    CUSTOMERS {
+        int CustomerID PK
+        char CustomerType
+        nvarchar CustomerName
+        nvarchar Phone
+        nvarchar Email
+        int CityID FK
+        date RegisteredDate
+    }
+    EXCURSIONS {
+        int ExcursionID PK
+        int RouteID FK
+        int BusID FK
+        int DriverID FK
+        int CustomerID FK
+        datetime2 StartDateTime
+        datetime2 EndDateTime
+        smallint PassengersCount
+        decimal TotalPrice
+        nvarchar Status
+    }
+    INVOICES {
+        int InvoiceID PK
+        nvarchar InvoiceNumber UK
+        int ExcursionID FK
+        date InvoiceDate
+        date DueDate
+        decimal Amount
+        nvarchar Status
+    }
+    PAYMENTS {
+        int PaymentID PK
+        int InvoiceID FK
+        date PaymentDate
+        decimal Amount
+        nvarchar PaymentMethod
+    }
